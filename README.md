@@ -1,6 +1,6 @@
-# LML LOGISTICS — One-Page Website
+# LML LOGISTICS — One Page Website
 
-A modern, responsive one-page marketing website for **LML LOGISTICS**, a Nairobi-based logistics and delivery company.
+A modern, responsive one-page marketing website for **LML LOGISTICS**, a Nairobi based logistics and delivery company.
 Tagline: *Reliable Deliveries. On Time.*
 
 This is a standalone project, separate from any existing LML website or codebase.
@@ -68,63 +68,3 @@ To receive real enquiries, connect a submission service in `src/components/Enqui
 - A serverless function on Vercel that sends an email (e.g. with Resend) or saves to a database.
 
 Live tracking, automated SMS and M-Pesa payments are described as roadmap items only, not as working features.
-
-## Publishing to GitHub
-
-1. Create a new, empty repository on [github.com/new](https://github.com/new) (e.g. `lml-logistics-website`).
-2. From this project folder:
-
-```bash
-git init
-git add .
-git commit -m "Initial commit: LML LOGISTICS one-page website"
-git branch -M main
-git remote add origin https://github.com/<your-username>/lml-logistics-website.git
-git push -u origin main
-```
-
-## Deploying
-
-### Option A — Vercel (recommended)
-
-1. Go to [vercel.com/new](https://vercel.com/new) and import the GitHub repository.
-2. Vercel detects Vite automatically (build command `npm run build`, output directory `dist`).
-3. Click **Deploy**. Every push to `main` redeploys the site. Add a custom domain under Project → Settings → Domains.
-
-### Option B — GitHub Pages
-
-The Vite config uses a relative `base: './'`, so the build works from a repository sub-path.
-
-1. In the repository, open **Settings → Pages** and set **Source** to **GitHub Actions**.
-2. Add `.github/workflows/deploy.yml`:
-
-```yaml
-name: Deploy to GitHub Pages
-on:
-  push:
-    branches: [main]
-permissions:
-  contents: read
-  pages: write
-  id-token: write
-jobs:
-  deploy:
-    runs-on: ubuntu-latest
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
-    steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
-        with:
-          node-version: 22
-      - run: npm install
-      - run: npm run build
-      - uses: actions/upload-pages-artifact@v3
-        with:
-          path: dist
-      - id: deployment
-        uses: actions/deploy-pages@v4
-```
-
-3. Commit and push. The site will be published at `https://<your-username>.github.io/<repository-name>/`.
